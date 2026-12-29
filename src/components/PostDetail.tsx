@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { useParams, Link } from 'react-router-dom';
 import { getPostBySlug } from '../data/loader';
 import { coverSrc } from '../utils/img';
+import rehypeImageGrid from '../lib/rehype-image-grid';
 import { ClockIcon, MessageIcon, ArrowLeftIcon } from './Icons';
 import type { Post } from '../types';
 
@@ -68,7 +69,7 @@ export function PostDetail() {
       />
 
       <div className="post-detail-body">
-        <ReactMarkdown>{post.body || ''}</ReactMarkdown>
+        <ReactMarkdown rehypePlugins={[rehypeImageGrid]}>{post.body || ''}</ReactMarkdown>
       </div>
 
       <div className="post-detail-footer">

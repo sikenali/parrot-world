@@ -1463,6 +1463,28 @@ body {
   border-radius: var(--radius-small);
   margin: 1em 0;
 }
+/* 文章正文图片网格：连续多张图自动并排（3 张→3 列、2 张→2 列；>3 张按 3 列换行） */
+.post-detail-body .post-image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 1em 0;
+}
+.post-detail-body .post-image-grid[data-count="2"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+.post-detail-body .post-image-grid img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: var(--radius-small);
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .post-detail-body .post-image-grid {
+    gap: 6px;
+  }
+}
 .post-detail-body a {
   color: var(--theme-primary);
   text-decoration: underline;
