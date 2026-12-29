@@ -15,7 +15,7 @@
 - [React Router](https://reactrouter.com/) 页面路由
 - [Sveltia CMS](https://sveltiacms.app/) 后台内容管理
 - 内容使用 Markdown / YAML 编写，构建时打包进站点
-- 部署于 Vercel，绑定自有域名 `parrotworld.10012049.xyz`
+- 部署于 Cloudflare Pages，绑定自有域名 `parrotworld.10012049.xyz`
 
 ## 目录结构
 
@@ -28,7 +28,7 @@
 ├── public/
 │   └── admin/        # Sveltia CMS 后台页面
 ├── src/              # 前端源码
-└── vercel.json       # 部署配置
+└── public/_redirects # SPA 路由回退（Cloudflare Pages 使用）
 ```
 
 ## 本地开发
